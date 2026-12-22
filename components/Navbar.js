@@ -45,13 +45,15 @@ export default function Navbar() {
     { name: 'Contact', path: '/contact' },
   ];
 
-  // If we are on the landing page and not scrolled, do not show the navbar at all
-  if (isHome && !isScrolled) {
-    return null;
-  }
-
   return (
-    <header className="header-nav" style={{ opacity: isHome && !isScrolled ? 0 : 1, transition: 'opacity 0.5s ease, background-color 0.3s ease' }}>
+    <header
+      className="header-nav"
+      style={{
+        opacity: 1,
+        backgroundColor: isHome && !isScrolled ? 'rgba(3, 7, 18, 0.35)' : 'var(--bg-glass)',
+        transition: 'background-color 0.3s ease'
+      }}
+    >
       <div className="container nav-container">
         <Link href="/" className="nav-logo" onClick={() => setIsOpen(false)}>
           <span className="gradient-text">Mohankumar</span>
@@ -62,12 +64,14 @@ export default function Navbar() {
           className="mobile-nav-toggle"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle navigation menu"
+          aria-expanded={isOpen}
+          aria-controls="primary-navigation"
         >
           {isOpen ? '✕' : '☰'}
         </button>
 
         {/* Navigation links */}
-        <ul className={`nav-links ${isOpen ? 'open' : ''}`}>
+        <ul id="primary-navigation" className={`nav-links ${isOpen ? 'open' : ''}`}>
           {navLinks.map((link) => {
             const isActive = router.pathname === link.path || router.pathname.startsWith(`${link.path}/`);
             return (

@@ -4,14 +4,23 @@ export default function Experience() {
   const jobExperience = [
     {
       company: 'Infosys Limited',
+      location: 'Mysore, India',
+      role: 'Associate - Learning and Development',
+      period: 'Sep 2026 - Present',
+      details: [
+        'Delivered 200+ training and sales sessions on Generative AI, Agentic AI, prompt engineering, and Claude Code certification to senior executives, team leads, and onboarding engineers, accelerating team ramp-up.',
+        'Developing agentic systems for ETA and evaluation tools for the Generative AI (GenAI) track of Infosys’ internal certification program, enabling structured assessment of technical competencies and practical proficiency in GenAI and Agentic AI concepts.'
+      ]
+    },
+    {
+      company: 'Infosys Limited',
       location: 'Bengaluru, India',
       role: 'Systems Engineer',
       period: 'Dec 2020 - Jul 2022',
       details: [
         'Redesigned static web application to fully responsive design using Angular and Bootstrap MEAN stack product, expanding mobile accessibility for 500+ trainees during 3 month onboarding cycle for GenQ assessment platform.',
         'Analyzed learner performance data using pandas, and numPy across 23K to 27K daily active users, identifying top performers and reducing talent acquisition team screening time by 80% through automated candidate filtering for Springboard EdTech Product.',
-        'Supported infrastructure for Zoe chatbot microservice integrated within Springboard, ensuring 0.999 uptime across enterprise services.',
-        'Delivered 200+ plus training and sales sessions on AI, machine learning, big data, and Spark to senior executives, team leads and on-boarding engineers, accelerating team ramp-up.'
+        'Supported infrastructure for Zoe chatbot microservice integrated within Springboard, ensuring 0.999 uptime across enterprise services.'
       ]
     },
     {
@@ -64,7 +73,7 @@ export default function Experience() {
             Professional <span className="gradient-text">Journey</span>
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '600px', margin: '0 auto' }}>
-            A timeline of my systems engineering experience, software engineering internships, and computer science education.
+            A timeline of my learning and development, systems engineering, internships, and computer science education.
           </p>
         </div>
 
