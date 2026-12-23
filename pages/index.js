@@ -172,9 +172,9 @@ export default function Home() {
           <div className="home-hero-copy">
             <p className="eyebrow"><span className="status-dot" /> Software Engineer · Applied AI</p>
             <h1>
-              I build software
+              I build systems
               <br />
-              that <span className="gradient-text">earns trust.</span>
+              that <span className="gradient-text">earn trust.</span>
             </h1>
             <p className="hero-summary">
               I&apos;m Mohankumar — a backend-focused engineer working across reliable APIs,
