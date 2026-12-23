@@ -15,13 +15,11 @@ export default function App({ Component, pageProps }) {
           <Component {...pageProps} />
         </main>
       ) : (
-        <>
-          <main className="container section-padding" style={{ flexGrow: 1 }}>
-            <Component {...pageProps} />
-          </main>
-          <Footer />
-        </>
+        <main className="container section-padding" style={{ flexGrow: 1 }}>
+          <Component {...pageProps} />
+        </main>
       )}
+      <Footer />
     </div>
   );
 }

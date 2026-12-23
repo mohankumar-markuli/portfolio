@@ -58,6 +58,96 @@ const milestones = [
   },
 ];
 
+const featuredEmployers = [
+  { name: 'Infosys Limited', logo: 'https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg', href: 'https://www.infosys.com/' },
+  { name: 'Adamos Technologies', wordmark: 'ADAMOS' },
+  { name: 'University of Liverpool', domain: 'liverpool.ac.uk', href: 'https://www.liverpool.ac.uk/' },
+];
+
+const ukEmployers = [
+  { name: 'We Are ARC', href: 'https://www.wearearc.co.uk/', domain: 'wearearc.co.uk' },
+  { name: 'The Jockey Club', href: 'https://www.thejockeyclub.co.uk/', domain: 'thejockeyclub.co.uk' },
+  { name: 'The Torridon', href: 'https://www.thetorridon.com/', domain: 'thetorridon.com' },
+  { name: 'Home Bargains', href: 'https://corporate.homebargains.co.uk/index.html', domain: 'homebargains.co.uk' },
+  { name: 'B&M', href: 'https://www.bmstores.co.uk/', domain: 'bmstores.co.uk' },
+  { name: 'The Open', href: 'https://www.theopen.com/venues', domain: 'theopen.com' },
+  { name: 'Liverpool FC', href: 'https://www.liverpoolfc.com/', domain: 'liverpoolfc.com' },
+  { name: 'Everton FC', href: 'https://www.evertonfc.com/', domain: 'evertonfc.com' },
+  { name: 'Parkers Packaging', href: 'https://parkerspackaging.com/food-packaging-manufacturer/', domain: 'parkerspackaging.com' },
+  { name: 'Land Rover Experience', href: 'https://www.landrover.co.uk/experiences/driving-experiences/uk/liverpool.html', domain: 'landrover.co.uk' },
+  { name: 'Clark Events', href: 'https://www.clarkevents.co.uk/', domain: 'clarkevents.co.uk' },
+];
+
+function CompanyMarqueeRow({ employers, reverse = false }) {
+  const repeatedEmployers = employers.concat(employers, employers);
+
+  return (
+    <div className="company-marquee-window">
+      <div
+        className="company-marquee-track"
+        style={{ animationDirection: reverse ? 'reverse' : 'normal' }}
+      >
+        {[0, 1].map((group) => (
+          <div className="company-marquee-group" key={group} aria-hidden={group === 1}>
+            {repeatedEmployers.map((employer, index) => {
+              const logo = employer.logo || (
+                employer.domain
+                  ? `https://www.google.com/s2/favicons?domain=${employer.domain}&sz=128`
+                  : null
+              );
+              const content = (
+                <>
+                  {logo ? (
+                    <img src={logo} alt="" loading="lazy" />
+                  ) : (
+                    <span className="company-wordmark" aria-hidden="true">{employer.wordmark}</span>
+                  )}
+                  <span className="company-name">{employer.name}</span>
+                </>
+              );
+
+              return (
+                <div
+                  className="company-marquee-item"
+                  key={`${group}-${index}-${employer.name}`}
+                  aria-hidden={group === 1 || index >= employers.length}
+                >
+                  {employer.href ? (
+                    <a className="company-marquee-link" href={employer.href} target="_blank" rel="noopener noreferrer" aria-label={employer.name}>
+                      {content}
+                    </a>
+                  ) : (
+                    <div className="company-marquee-link">{content}</div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CompanyMarquee({ employers, label, rows = 1 }) {
+  const employersPerRow = Math.ceil(employers.length / rows);
+
+  return (
+    <section className="company-marquee" aria-label={label}>
+      <p className="eyebrow company-marquee-label">{label}</p>
+      <div className="company-marquee-rows">
+        {Array.from({ length: rows }, (_, row) => (
+          <CompanyMarqueeRow
+            key={row}
+            employers={employers.slice(row * employersPerRow, (row + 1) * employersPerRow)}
+            reverse={row % 2 === 1}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const resumePath = `${process.env.NODE_ENV === 'production' ? '/portfolio' : ''}/Mohankumar.pdf`;
 
@@ -128,6 +218,8 @@ export default function Home() {
             </div>
           </aside>
         </section>
+
+        <CompanyMarquee employers={featuredEmployers} label="Featured organizations" />
 
         <div className="proof-strip" aria-label="Selected career highlights">
           <div><strong>80%</strong><span>less screening time through automated candidate filtering</span></div>
@@ -202,6 +294,13 @@ export default function Home() {
           <p>I&apos;m open to conversations about backend engineering, applied AI, and thoughtful product work.</p>
           <Link href="/contact" className="btn btn-primary">Get in touch <span aria-hidden="true">↗</span></Link>
         </section>
+
+        <CompanyMarquee
+          employers={ukEmployers}
+          label="Student part-time employers (thank you)"
+          rows={2}
+        />
+
       </div>
     </>
   );

@@ -914,6 +914,124 @@ pre code {
   font-size: 0.9rem;
 }
 
+.company-marquee {
+  width: 100vw;
+  margin: 0 0 2.5rem calc(50% - 50vw);
+  padding: 1rem 0;
+  overflow: hidden;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.05), transparent 50%, rgba(249, 115, 22, 0.05));
+}
+
+.home-cta + .company-marquee {
+  margin-top: 4rem;
+}
+
+.company-marquee-label {
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+.company-marquee-window {
+  overflow: hidden;
+}
+
+.company-marquee-rows {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.company-marquee-track,
+.company-marquee-group {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+.company-marquee-track {
+  animation: company-marquee-scroll 75s linear infinite;
+}
+
+.company-marquee:hover .company-marquee-track {
+  animation-play-state: paused;
+}
+
+.company-marquee-group {
+  flex-shrink: 0;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-right: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.company-marquee-item {
+  display: flex;
+  min-width: 220px;
+  height: 68px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.company-marquee-link {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.company-marquee-link:hover .company-name {
+  color: var(--text-primary);
+}
+
+.company-marquee-item img {
+  display: block;
+  width: 94px;
+  height: 42px;
+  padding: 0.35rem;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.company-wordmark {
+  color: #f0a000;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.company-name {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@keyframes company-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-marquee-track {
+    animation: none;
+  }
+
+  .company-marquee-group[aria-hidden="true"],
+  .company-marquee-item[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 .projects-page {
   padding: 1rem 0 5rem;
 }
